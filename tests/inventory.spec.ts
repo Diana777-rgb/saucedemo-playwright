@@ -42,12 +42,12 @@ test.describe('Каталог товаров', () => {
     await expect(inventoryPage.itemNames.first()).toHaveText(products.fleeceJacket.name);
   });
 
-  test('4. Карточка товара', async ({ page, inventoryPage, productPage }) => {
+  test('4. Карточка товара', async ({ inventoryPage, productPage }) => {
     const { name, price } = products.backpack;
 
     await inventoryPage.openProduct(name);
+    await productPage.waitForLoaded();
 
-    await expect(page).toHaveURL(/\/inventory-item\.html\?id=\d+$/);
     await expect(productPage.name).toHaveText(name);
     await expect(productPage.description).not.toBeEmpty();
     await expect(productPage.price).toHaveText(price);
